@@ -1,5 +1,13 @@
 # Skyline 部署变更记录
 
+## 2026-12-06：Garage 默认存储桶改为 web
+
+- 影响机器：`chat-home-server`。
+- 变更内容：Garage 默认存储桶由 `chat` 改为实际全局别名 `web`。Nacos `garage.bucket` 仍优先于代码默认值。
+- 机器侧操作：Nacos `chat-web-skyline-service.yaml` 的 `garage.bucket` 已改为 `web`。无需修改 `.env`。
+- 验证命令：`node --test test/garage.test.cjs`。部署后对象接口读写 `web` 桶。
+- 回滚方法：把 Nacos `garage.bucket` 改回原值并重启 Skyline。已有对象保留。
+
 ## 2026-11-19：操作日志改为入口入队，Hooks 消费入库
 
 - 影响机器：`chat-home-server`。

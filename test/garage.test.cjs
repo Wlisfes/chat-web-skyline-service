@@ -9,7 +9,7 @@ const config = {
     endpoint: 'http://chat-web-garage:3900',
     publicEndpoint: 'https://chat-web-garage.lisfes.cn',
     region: 'garage',
-    bucket: 'chat-web',
+    bucket: 'web',
     accessKeyId: 'GKEXAMPLE',
     secretAccessKey: 'secret-example',
     forcePathStyle: true
@@ -45,7 +45,7 @@ test('aws sdk presigned url uses the public path-style endpoint', async () => {
         )
     )
     assert.equal(url.origin, 'https://chat-web-garage.lisfes.cn')
-    assert.equal(url.pathname, '/chat-web/docs/a%20b.txt')
+    assert.equal(url.pathname, '/web/docs/a%20b.txt')
     assert.equal(url.searchParams.get('X-Amz-Algorithm'), 'AWS4-HMAC-SHA256')
     assert.equal(url.searchParams.get('X-Amz-Expires'), '900')
     assert.match(url.searchParams.get('X-Amz-SignedHeaders'), /content-type/)
