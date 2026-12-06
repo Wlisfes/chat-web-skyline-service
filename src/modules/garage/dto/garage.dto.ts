@@ -144,7 +144,7 @@ export class GaragePresignResponseDto {
     @ApiProperty({ description: '链接失效时间', example: '2026-11-03T01:15:00.000Z' })
     expiresAt: string
 
-    @ApiProperty({ description: '存储桶', example: 'chat' })
+    @ApiProperty({ description: '存储桶', example: 'web' })
     bucket: string
 
     @ApiProperty({ description: '对象键', example: 'healthcheck/public.txt' })

@@ -5,8 +5,8 @@ export const GARAGE_DEFAULT_ENDPOINT = 'http://chat-web-garage:3900'
 export const GARAGE_DEFAULT_PUBLIC_ENDPOINT = 'https://chat-web-garage.lisfes.cn'
 /** 必须与 garage.toml 的 s3_region 一致。 */
 export const GARAGE_DEFAULT_REGION = 'garage'
-/** 默认存储桶。Garage 中原 chat-web 已改名为 chat。 */
-export const GARAGE_DEFAULT_BUCKET = 'chat'
+/** 默认存储桶。Garage 全局别名是 web。 */
+export const GARAGE_DEFAULT_BUCKET = 'web'
 /** 预签名默认有效秒数。 */
 export const GARAGE_DEFAULT_EXPIRES_IN = 900
 /** 预签名允许的最长有效秒数。 */
