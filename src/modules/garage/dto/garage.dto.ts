@@ -132,7 +132,7 @@ export class GarageObjectResponseDto {
 
 /** 预签名响应：POST /garage/presign/upload、POST /garage/presign/download。 */
 export class GaragePresignResponseDto {
-    @ApiProperty({ description: '可直接访问的预签名地址', example: 'https://chat-web-garage.lisfes.cn/chat-web/healthcheck/public.txt' })
+    @ApiProperty({ description: '可直接访问的预签名地址', example: 'https://chat-web-garage.lisfes.cn/chat/healthcheck/public.txt' })
     url: string
 
     @ApiProperty({ description: '请求方法', example: 'PUT', enum: ['GET', 'PUT'] })
@@ -144,7 +144,7 @@ export class GaragePresignResponseDto {
     @ApiProperty({ description: '链接失效时间', example: '2026-11-03T01:15:00.000Z' })
     expiresAt: string
 
-    @ApiProperty({ description: '存储桶', example: 'chat-web' })
+    @ApiProperty({ description: '存储桶', example: 'chat' })
     bucket: string
 
     @ApiProperty({ description: '对象键', example: 'healthcheck/public.txt' })
