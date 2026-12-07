@@ -143,7 +143,7 @@ test('辅助配置生成函数不会被部署主流程自动调用，且只接�
 
 test('流水线必须在切换容器前安装并执行配置校准脚本', () => {
     const workflow = readFileSync(resolve(__dirname, '../.github/workflows/deploy.yml'), 'utf8')
-    const installIndex = workflow.indexOf('deploy/bootstrap-nacos-config.cjs "$DEPLOY_PATH/bootstrap-nacos-config.cjs"')
+    const installIndex = workflow.indexOf('${DEPLOY_FILES}/bootstrap-nacos-config.cjs "$DEPLOY_PATH/bootstrap-nacos-config.cjs"')
     const bootstrapIndex = workflow.indexOf('node bootstrap-nacos-config.cjs')
     const deployIndex = workflow.indexOf('DEPLOYMENT_ENVIRONMENT="$DEPLOYMENT_ENVIRONMENT" ./deploy.sh "$IMAGE" compose.yml')
     assert.ok(installIndex >= 0)
