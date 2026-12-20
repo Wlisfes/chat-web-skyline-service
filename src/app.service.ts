@@ -1,9 +1,14 @@
-import { Injectable, Logger } from '@nestjs/common'
+import { Injectable, Logger, ServiceUnavailableException } from '@nestjs/common'
 import { SkylineLivenessResponseDto } from '@/dto/skyline-response.dto'
+import * as HealthDto from '@/health/dto/health.dto'
+import { HealthService } from '@/health/health.service'
 
 @Injectable()
 export class AppService {
-    constructor(private readonly logger: Logger) {}
+    constructor(
+        private readonly logger: Logger,
+        private readonly healthService: HealthService
+    ) {}
 
     /**Skyline 服务欢迎信息。*/
     public async httpBaseSkylineWelcome(): Promise<string> {
@@ -15,5 +20,14 @@ export class AppService {
     /**Skyline 服务进程存活状态。*/
     public async httpBaseSkylineLiveness(): Promise<SkylineLivenessResponseDto> {
         return { status: 'UP' }
+    }
+
+    /**Skyline 服务就绪状态；依赖未就绪时返回 503 并附带明细。*/
+    public async httpBaseSkylineReadyHealth(): Promise<HealthDto.ServiceReadinessResponseDto> {
+        const result = await this.healthService.getReadiness()
+        if (result.status !== 'UP') {
+            throw new ServiceUnavailableException({ message: 'Skyline 服务尚未就绪', data: result })
+        }
+        return result
     }
 }

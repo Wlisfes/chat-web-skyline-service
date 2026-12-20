@@ -8,6 +8,7 @@ import { RabbitmqModule, setupSkylineLoggerTopology } from '@wlisfes/chat-web-ba
 import { AppController } from './app.controller'
 import { AppService } from './app.service'
 import { DatabaseModule } from '@/database/database.module'
+import { HealthModule } from '@/health/health.module'
 import { DatetaskModule } from '@/modules/datetask/datetask.module'
 import { ChunkModule } from '@/modules/chunk/chunk.module'
 import { CountryModule } from '@/modules/country/country.module'
@@ -30,6 +31,7 @@ import { SkylineLoggerModule } from '@/modules/logger/logger.module'
         GatewayPrincipalModule,
         AuthorizationModule,
         DatabaseModule,
+        HealthModule,
         DatetaskModule,
         ChunkModule,
         CountryModule,

@@ -1,7 +1,9 @@
 import { Get, Header } from '@nestjs/common'
 import { Public } from '@wlisfes/chat-web-base-schema/auth'
 import { ApiServiceDecorator, ApifoxController } from '@wlisfes/chat-web-base-schema/decorator'
+import { PreserveHttpStatus } from '@wlisfes/chat-web-base-schema/filters'
 import { SkylineLivenessResponseDto } from '@/dto/skyline-response.dto'
+import * as HealthDto from '@/health/dto/health.dto'
 import { AppService } from '@/app.service'
 
 @ApifoxController('Skyline 服务')
@@ -33,5 +35,15 @@ export class AppController {
     @Header('Content-Type', 'application/json; charset=utf-8')
     public async httpBaseSkylineLiveness(): Promise<SkylineLivenessResponseDto> {
         return this.appService.httpBaseSkylineLiveness()
+    }
+
+    @ApiServiceDecorator(Get(['health', 'health/ready']), {
+        operation: { summary: 'Skyline 服务就绪检查' },
+        response: { type: HealthDto.ServiceReadinessResponseDto, description: '数据库与鉴权配置状态' }
+    })
+    @Public()
+    @PreserveHttpStatus()
+    public async httpBaseSkylineReadyHealth(): Promise<HealthDto.ServiceReadinessResponseDto> {
+        return this.appService.httpBaseSkylineReadyHealth()
     }
 }
